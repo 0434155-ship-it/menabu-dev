@@ -79,11 +79,6 @@
 }
 
 
-header .winter .season-title {
-  color: #fff4e6;
-  font: 500 clamp(18px, 2.4vw, 30px)/1.2 var(--serif);
-  white-space: nowrap;
-}
 .loyalty-page h1 {
   margin: 0;
   color: var(--ink);
@@ -95,3 +90,12 @@ header .winter .season-title {
 .loyalty-columns li + li { margin-top: 10px; }
 .loyalty-columns li, .loyalty-columns p { line-height: 1.65; }
 @media (max-width: 760px) { .loyalty-columns { grid-template-columns: 1fr; } }
+
+body:is([data-section="catalog"], [data-section="food"]) > main::before {
+  content: "";
+  display: block;
+  box-sizing: border-box;
+  height: 15px;
+  background: #ede7db;
+  border-bottom: 1px solid var(--line);
+}
