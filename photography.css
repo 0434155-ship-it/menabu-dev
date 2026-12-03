@@ -1,0 +1,529 @@
+/* Preserve each catalog photo’s full composition. */
+#catalog .ph.catalog-photo {
+  aspect-ratio: 5 / 4;
+  background: transparent;
+}
+#catalog [data-card] { scroll-margin-top: calc(var(--top-height, 92px) + 56px); }
+
+@media (min-width: 761px) {
+  .cover .cover-slide img {
+    width: auto;
+    max-width: 76%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: contain;
+    object-position: center;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%);
+    mask-image: linear-gradient(90deg, transparent, #000 12%);
+  }
+  .cover-slide[data-slide="bread"]::before {
+    background-size: 1400% 100%;
+    background-position: left center;
+  }
+  .cover .cover-slide[data-slide="bread"] img {
+    right: 0;
+    max-width: none;
+    aspect-ratio: var(--frame);
+    object-fit: cover;
+    object-position: center var(--focus-y);
+    mask-image: linear-gradient(90deg, transparent, #000 var(--blend));
+  }
+}
+@media (max-width: 760px), (pointer: coarse) and (max-width: 1000px) and (max-height: 520px) {
+  .cover .cover-slide img {
+    position: static;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  .cover-slide[data-slide="bread"] {
+    background: linear-gradient(#100f0d 25%, #21180f 55%, #946037 79%, #523a26);
+  }
+}
+@media (max-width: 610px) {
+  #catalog .ph.catalog-photo { aspect-ratio: 1 / 1.07; }
+}
+
+/* Full-height photographs alongside the story and captions. */
+.story-portrait img, .coffee-photo img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(76svh, 740px);
+  margin-inline: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+.founder .founder-portrait {
+  display: flex;
+  flex-flow: column;
+  justify-content: center;
+  min-height: 0;
+  aspect-ratio: auto;
+  align-self: center;
+}
+.founder .founder-portrait img {
+  filter: url("#founder-portrait-tone");
+  position: static;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  aspect-ratio: auto;
+}
+
+.hub-list img { object-fit: contain; }
+.life-track .frame img {
+  object-fit: cover;
+  object-position: center;
+  background: transparent;
+}
+.trade-range-photo, .trade-oven-photo { align-self: center; min-height: 0; overflow: visible; }
+.trade-range-photo img, .trade-oven-photo img {
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+#wholesale .trade-scene::before {
+  background: linear-gradient(90deg, #1b1814, #241d16 44%, #35291f);
+  filter: none;
+}
+#wholesale .trade-scene img {
+  width: auto;
+  max-width: 70%;
+  object-fit: contain;
+  object-position: right center;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 21%);
+  mask-image: linear-gradient(90deg, transparent, #000 21%);
+}
+@media (max-width: 760px) {
+  .trade-scene { aspect-ratio: 3 / 2; min-height: 0; max-height: none; }
+  .trade-scene::after { display: none; }
+  #wholesale .trade-scene img {
+    width: 100%;
+    max-width: none;
+    object-position: center;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+:root[data-theme="light"] { --paper:#f4eee2; --tile:#ede3d4; --field:#faf6ef; }
+#catalog .card .ph.catalog-photo { background:transparent; }
+#wholesale .trade-hero, #wholesale .trade-scene { background:#211914; }
+#wholesale .trade-scene::before {
+  position:absolute; inset:0; z-index:1;
+  background:linear-gradient(90deg,#211914 31%,rgba(33,25,20,.92) 39%,rgba(33,25,20,.3) 61%,transparent 82%);
+}
+#wholesale .trade-scene img {
+  inset:0 0 0 auto; width:64%; height:100%;
+  object-fit:cover; object-position:center; mask-image:none;
+}
+@media(max-width:760px) {
+  #wholesale .trade-scene img { width:100%; }
+  #wholesale .trade-scene::before { background:linear-gradient(0deg,#211914,transparent 30%); }
+}
+
+
+/* Product and food photographs retain their original edges. */
+.ph.has-img::after { content: none; }
+#catalog .ph.catalog-photo,
+.dish-card .dish-zoom,
+#food.pizza-menu .dish-zoom,
+#menuDialog[data-display="photo"] #dialogScan,
+#menuDialog[data-display="photo"] #dialogScan[src*="/pizza/"],
+#wholesale .trade-track .frame img,
+.hub-list img {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+#wholesale .trade-track .frame img { object-fit: cover; }
+
+/* The photo is a full-height layer of the section. Only the text side blends. */
+#about,
+#wholesale .trade-range,
+#wholesale .trade-why {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--paper);
+}
+#about::after,
+#wholesale .trade-range::after,
+#wholesale .trade-why::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(var(--scene-direction, 90deg),
+    var(--paper) 44%, color-mix(in srgb, var(--paper) 85%, transparent) 50%,
+    color-mix(in srgb, var(--paper) 25%, transparent) 62%, transparent 72%);
+}
+#about .story-portrait,
+#wholesale .trade-range-photo,
+#wholesale .trade-oven-photo {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -2;
+  width: 61%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  background: transparent;
+}
+#about .story-portrait img,
+#wholesale .trade-range-photo img,
+#wholesale .trade-oven-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+#about .story-portrait img { object-position: center 53%; }
+
+@media (min-width: 761px) {
+  #about > .shell { position: static; }
+  #about .story-grid {
+    grid-template-columns: minmax(0, 48%);
+    grid-template-areas: "opening" "body";
+  }
+  #wholesale .trade-range, #wholesale .trade-why {
+    margin-inline: calc(-1 * var(--gutter));
+    padding: clamp(2.4rem, 5vw, 5rem) var(--gutter);
+    min-height: 27rem;
+    grid-template-columns: minmax(0, 44%) 1fr;
+    grid-template-areas: "title ." "points .";
+  }
+  #wholesale .trade-why {
+    --scene-direction: 270deg;
+    grid-template-columns: 1fr minmax(0, 44%);
+    grid-template-areas: ". title" ". points";
+  }
+  #wholesale .trade-oven-photo { inset: 0 auto 0 0; }
+}
+@media (max-width: 760px) {
+  #about::after,
+  #wholesale .trade-range::after,
+  #wholesale .trade-why::after { content: none; }
+  #about .story-portrait,
+  #wholesale .trade-range-photo,
+  #wholesale .trade-oven-photo {
+    position: relative;
+    inset: auto;
+    z-index: auto;
+    width: auto;
+    align-self: stretch;
+    margin-inline: calc(-1 * var(--gutter));
+  }
+  #about .story-portrait img,
+  #wholesale .trade-range-photo img,
+  #wholesale .trade-oven-photo img { height: auto; }
+}
+@media (max-width: 760px) {
+  #about .story-portrait::after,
+  #wholesale .trade-range-photo::after,
+  #wholesale .trade-oven-photo::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: clamp(32px, 12vw, 85px);
+    background: linear-gradient(transparent, var(--paper));
+    pointer-events: none;
+  }
+}
+
+/* Same crop and label positions for every retail card. */
+#catalog .card .ph { aspect-ratio: 4 / 3; }
+#catalog :is(.catalog-photo .tag, .catalog-media .photo-hint) {
+  z-index: 2;
+  padding: .28em .55em;
+  border: 0;
+  color: #fff7eb;
+  background: #302720e8;
+  font: 550 clamp(.62rem, 1vw, .78rem)/1.2 var(--sans);
+}
+#catalog .ph.catalog-photo .tag {
+  inset: 8px auto auto 8px !important;
+  max-width: calc(55% - 8px);
+}
+#catalog .catalog-media .photo-hint {
+  inset: 8px 8px auto auto;
+  max-width: calc(45% - 8px);
+  text-align: right;
+}
+#catalog .product-ingredients { margin: 0 0 .8rem; }
+#catalog .product-ingredients summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--crust);
+  font-size: .875rem;
+}
+#catalog .product-ingredients p {
+  margin: .4rem 0 0;
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+/* The journal reel uses an edge-to-edge portrait format. */
+#journal #reel .frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 20 / 23;
+  object-fit: cover;
+  object-position: center;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+@media (min-width: 761px) {
+  #journal #reel { --frame: clamp(190px, 20vw, 420px); }
+}
+
+/* The tile stays 4:3. Position the actual product within the tile. */
+#catalog .catalog-media { position: relative; min-width: 0; }
+#catalog .catalog-media .ph { overflow: hidden; }
+#catalog .catalog-media .photo-hint { cursor: pointer; pointer-events: auto; }
+#catalog .catalog-media .photo-hint:focus-visible {
+  outline: 2px solid #fff7eb;
+  outline-offset: 2px;
+}
+#catalog #grid .card .ph.catalog-photo img {
+  object-fit: var(--photo-fit, cover);
+  object-position: var(--photo-focus, center);
+  background: transparent;
+  transform: var(--photo-transform, none);
+  transform-origin: var(--photo-origin, center);
+  transition: none;
+}
+#catalog [data-card="p17"] .ph.catalog-photo img {
+  inset: 50% auto auto 50%;
+  width: 75%;
+  height: 133.333%;
+  --photo-transform: translate(-50%, -50%) rotate(-90deg);
+  transform: var(--photo-transform);
+}
+
+#catalog [data-card="dragon-roll"] { --photo-focus: 50% 19%; }
+#catalog [data-card="p32"] .ph.catalog-photo img {
+  --photo-fit: fill;
+  inset: -64% 0 auto;
+  height: 175%;
+}
+#catalog [data-card="p34"] { --photo-focus: 56% 55%; }
+#catalog [data-card="p34"] .ph.catalog-photo img { --photo-transform: scale(1.14); transform: var(--photo-transform); }
+#catalog [data-card="p37"] { --photo-focus: 50% 68%; }
+#catalog [data-card="p37-vanilla"] { --photo-focus: 50% 76%; }
+#catalog [data-card="p37-raspberry"] { --photo-focus: 50% 70%; }
+#catalog [data-card="p37-caramel"] { --photo-focus: 50% 76%; }
+#catalog [data-card="p38"] { --photo-focus: 50% 64%; }
+#catalog [data-card="p38-walnut"] .ph.catalog-photo img {
+  --photo-transform: scale(1.14);
+  --photo-origin: right center;
+  transform: var(--photo-transform);
+}
+#catalog :is([data-card="p38-ferrero"], [data-card="p38-raspberry"]) .ph.catalog-photo img {
+  --photo-focus: 50% 34%;
+  --photo-transform: scale(1.32);
+  transform: var(--photo-transform);
+  --photo-origin: right center;
+}
+#catalog [data-card="p23"] { --photo-focus: 50% 40%; }
+#catalog [data-card="p30"] { --photo-focus: 50% 58%; }
+#catalog [data-card="p43-meat"] { --photo-focus: 50% 61%; }
+#catalog [data-card="p54"] { --photo-focus: 50% 60%; }
+
+
+#catalog [data-card="p13"] { --photo-focus: 50% 40%; }
+#catalog [data-card="p46"] { --photo-focus: 44% 72%; }
+#catalog [data-card^="p46-"] { --photo-focus: 50% 59%; }
+#catalog [data-card="p56"] { --photo-focus: 50% 32%; }
+#catalog [data-card="p53"] { --photo-focus: 55% 70%; }
+#catalog [data-card="p51"] { --photo-focus: 50% 62%; }
+#catalog [data-card="p50"] { --photo-focus: 50% 63%; }
+#catalog [data-card="p48-blueberry"] { --photo-focus: 50% 63%; }
+
+/* Place the subject, rather than the source image, at the center of each tile. */
+#catalog [data-card="p12"] {
+  --photo-focus: left center;
+  --photo-transform: scale(1.13);
+  --photo-origin: left center;
+}
+#catalog [data-card="p5"] { --photo-focus: 50% 62%; }
+#catalog [data-card="p4"] { --photo-focus: 43% 46%; }
+#catalog [data-card="p31"] { --photo-focus: 28% 52%; }
+#catalog [data-card="p36"] { --photo-focus: 50% 52%; }
+#catalog [data-card="p38-exotic"] { --photo-focus: 50% 58%; }
+#catalog [data-card="p40"] { --photo-focus: 50% 59%; }
+#catalog [data-card="p46-vanilla"] { --photo-focus: 50% 53%; }
+#catalog [data-card="p46-coffee"] { --photo-focus: 50% 55%; }
+#catalog [data-card="p61"] { --photo-focus: 50% 78%; }
+#catalog [data-card="p57"] { --photo-focus: 50% 53%; }
+#catalog [data-card="p55"] { --photo-focus: 50% 54%; }
+#catalog [data-card="p52"] { --photo-focus: 50% 60%; }
+#catalog [data-card="p48"] { --photo-focus: 50% 72%; }
+#catalog [data-card="p27"] { --photo-focus: 20% center; }
+
+#catalog [data-card="p37-blueberry"] { --photo-focus: 50% 55%; }
+
+/* Dark edges of the source carry through the wide preview while all three
+   pieces remain visible at their original proportions. */
+#catalog #grid :is([data-card="p59"], [data-card="p58"]) .ph.catalog-photo {
+  --photo-fit: contain;
+  background: #111110;
+}
+#catalog #grid :is([data-card="p59"], [data-card="p58"]) .catalog-photo img {
+  inset: -8% 0 auto;
+  height: 115%;
+  object-fit: contain;
+}
+/* Preserve the counter crop and limit enlargement on wide viewports. */
+#about .story-portrait { overflow: hidden; }
+#about .story-portrait svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+@media (max-width: 760px) {
+  #about .story-portrait svg {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+}
+@media (min-width: 761px) {
+  #about::after { content: none; }
+  #about .story-portrait {
+    inset: 0 0 auto auto;
+    width: min(61%, 920px);
+    height: auto;
+    aspect-ratio: 691 / 720;
+  }
+  #about .story-portrait::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(180deg, transparent 73%, var(--paper) 100%),
+      linear-gradient(90deg, var(--paper) 12%,
+        color-mix(in srgb, var(--paper) 85%, transparent) 21%,
+        color-mix(in srgb, var(--paper) 24%, transparent) 36%, transparent 47%);
+  }
+}
+
+#about .story-fact dd { color: var(--wine); }
+
+/* Use the same color correction in the menu and in the enlarged photo. */
+:is(#dishPhoto, #dialogScan)[data-for] {
+  filter: var(--salad-color, none);
+}
+:is(#dishPhoto, #dialogScan)[data-for="f050"] {
+  --salad-color: url("#greek-salad-light");
+}
+:is(#dishPhoto, #dialogScan)[data-for="f051"] {
+  --salad-color: brightness(1.09) contrast(1.035) saturate(1.2);
+}
+:is(#dishPhoto, #dialogScan)[data-for="f052"] {
+  --salad-color: brightness(1.075) contrast(1.025) saturate(1.2);
+}
+:is(#dishPhoto, #dialogScan)[data-for="f053"] {
+  --salad-color: sepia(.035) brightness(1.13) contrast(1.035) saturate(1.22);
+}
+:is(#dishPhoto, #dialogScan)[data-for="f054"] {
+  --salad-color: brightness(1.105) contrast(1.035) saturate(1.24);
+}
+:is(#dishPhoto, #dialogScan)[data-for="f055"] {
+  --salad-color: sepia(.045) brightness(1.13) contrast(1.025) saturate(1.23);
+}
+:is(#dishPhoto, #dialogScan):is([data-for="f056"], [data-for="f057"]) {
+  --salad-color: brightness(1.015) contrast(.99) saturate(1.13);
+}
+
+
+/* Give photos a stable stage while fitting the complete original image. */
+#food #dishZoom {
+  --dish-photo-height: clamp(225px, 46svh, 440px);
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: var(--dish-photo-height);
+  background: transparent;
+  border: 0;
+}
+#dishZoom .dish-photo-frame {
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+}
+#food #dishPhoto {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: var(--dish-photo-height);
+  margin-inline: auto;
+  object-fit: contain;
+  object-position: center;
+}
+#dishPhoto[data-ready="no"] + .dish-photo-zoom { visibility: hidden; }
+
+#menuDialog[data-display="photo"] {
+  padding: 0;
+  background: transparent;
+}
+#menuDialog[data-display="photo"] .menu-dialog-top {
+  padding-inline: clamp(5px, 3vw, 16px);
+}
+#menuDialog[data-display="photo"] #dialogScan {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 78svh;
+  margin-inline: auto;
+  object-fit: contain;
+  object-position: center;
+}
+
+@media (max-width: 760px) {
+  #food #dishZoom { --dish-photo-height: clamp(175px, 63vw, 340px); }
+  #food .dish-item .dish-card { background: transparent; }
+}
+
+#founder .founder-words h2 {
+  white-space: normal;
+  font-size: clamp(2.1rem, 4vw, 3.7rem);
+}
+#founder .founder-words h2 em { display: block; }
+#founder .founder-words p {
+  max-width: 62ch;
+  font-size: 16px;
+  line-height: 1.56;
+  margin-bottom: 13px;
+}
+#founder .founder-words p:last-child { margin-bottom: 0; }
+
+@media (min-width: 761px) {
+  #founder .founder-layout { grid-template-columns: 46% 54%; }
+  #founder .founder-words { padding: 52px clamp(28px, 4.25vw, 65px); }
+  #founder .founder-portrait { align-self: stretch; }
+  #founder .founder-portrait img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+}
