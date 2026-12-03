@@ -48,10 +48,17 @@
 #collection .retail-category .ph {
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  border: clamp(4px, .48vw, 7px) solid var(--wine);
 }
 #collection .retail-category img { display: block; width: 100%; height: 100%; object-fit: cover; }
 #collection .retail-category img[src="muka/croissant.webp"] { object-position: center 62%; }
+#collection .retail-category h3::before {
+  content: "";
+  display: block;
+  width: 30px;
+  height: 1px;
+  margin-bottom: 10px;
+  background: var(--wine);
+}
 #collection .retail-category:hover h3 { text-decoration: underline; text-underline-offset: .18em; }
 .festive-window {
   border-block: 1px solid #e8bc8a75;
@@ -73,6 +80,8 @@
   outline: 1px solid #deb78540; outline-offset: -1px;
 }
 .festive-products img[src="muka/preorder/archive-panettone-whole.webp"] { object-position: center 61%; }
+.festive-products img[src="preorder/photos/fruitcake-cut.jpg"] { object-position: center 44%; }
+.festive-products img[src="preorder/photos/stollen-pickup-bakery-shape.webp"] { object-position: 78% center; }
 .festive-products a > span {
   padding: 14px 1.15em 0;
   font: 400 clamp(23px, 1.85vw, 30px)/1.08 var(--serif);
