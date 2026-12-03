@@ -18,11 +18,6 @@ function route(initial){
  const chosenProduct = key.startsWith('product-') ? P.find(p => p.id === key.slice(8)) : null;
  if (chosenProduct) {
    selectCategory(chosenProduct.c);
-   const position = P.filter(p => p.c === chosenProduct.c).findIndex(p => p.id === chosenProduct.id);
-   if (visibleProducts <= position) {
-     visibleProducts = 8 * Math.ceil((position + 1) / 8);
-     renderGrid(false);
-   }
    key = 'catalog';
  }
  else if(key==='sets'){selectCategory('sets');key='catalog'}

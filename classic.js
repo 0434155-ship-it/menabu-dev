@@ -5,6 +5,7 @@ if (!cartOnly) document.documentElement.classList.add('js');
 const CATS=[
  {id:'bread',name:'Хлеб на закваске',icon:'i-loaf',img:'1759_1',kick:'холодная ферментация от 12 часов'},
  {id:'puff',name:'Слоёное и булочки',icon:'i-croissant',img:'1992_1',kick:'масло 82,5%, раскатка вручную'},
+ {id:'baking',name:'Выпечка',icon:'i-loaf',img:'1992_1',kick:'булочки, пирожки и бублики'},
  {id:'canele',name:'Канеле',icon:'i-canele',img:'1645_2',kick:'бордоская классика'},
  {id:'dessert',name:'Десерты',icon:'i-cake',img:'1727_1',kick:'обновляем витрину каждый сезон'},
  {id:'cakes',name:'Торты',icon:'i-cake',img:'1009_1',kick:'целиком или по частям'},
@@ -145,21 +146,15 @@ function card(p){
   <h3>${esc(p.n)}</h3><p class="desc">${esc(p.d)}</p>${composition}${p.min?`<p class="note-min">Заказ от ${p.min} шт.</p>`:''}${vars}
   <div class="buy"><span class="price">${priceLabel}${unit}</span>${priced ? ctl : inquiry}</div></article>`;
 }
-let visibleProducts=8,shownCat='';
 function renderGrid(){
   if (cartOnly) return;
-  if(cat!==shownCat){visibleProducts=8;shownCat=cat}
-  const all=P.filter(p=>p.c===cat);
-  const more=document.getElementById('moreProducts');more.hidden=visibleProducts>=all.length;
-  more.textContent='Ещё из этой коллекции ('+Math.max(0,all.length-visibleProducts)+') ↓';
-  $('#grid').innerHTML=all.slice(0,visibleProducts).map(card).join('');
+  $('#grid').innerHTML=P.filter(p=>p.c===cat).map(card).join('');
 }
 function renderBan(swap){
   const c=CATS.find(x=>x.id===cat),b=$('#catban');
   $('#catbanImg').src=mnbMedia('img/'+c.img+'.jpg');$('#catbanN').textContent=c.kick;$('#catbanT').textContent=c.name;
   if(swap){b.classList.remove('swap');void b.offsetWidth;b.classList.add('swap')}
 }
-if (!cartOnly) document.getElementById('moreProducts').onclick=()=>{const prev=visibleProducts;visibleProducts+=8;renderGrid();const added=$('#grid').children[prev];if(added){added.setAttribute('tabindex','-1');added.focus({preventScroll:true});added.scrollIntoView({behavior:'instant',block:'nearest'})}};
 function selectCategory(id) {
   if (id === cat) return;
   cat = id;
