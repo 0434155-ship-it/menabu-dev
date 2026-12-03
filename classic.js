@@ -244,7 +244,7 @@ function renderDrawer(){
   const B=$('#dBody'),F=$('#dFoot');
   if(view==='cart'){
     $('#dTitle').textContent='Корзина';
-    if(!cart.length){B.innerHTML=`<div class="empty"><p>Корзина пока пустая.</p><a class="btn" href="${cartHome}#catalog" id="toCat">Перейти в каталог</a></div>`;F.innerHTML='';return}
+    if(!cart.length){B.innerHTML=`<div class="empty"><p>Корзина пока пустая.</p><a class="btn" href="${cartHome}catalog.html" id="toCat">Перейти в каталог</a></div>`;F.innerHTML='';return}
     B.innerHTML=cart.map((x,i)=>`<div class="line"><div><b>${esc(x.name)}${x.pre?'<span class="pill">предзаказ</span>':''}</b><div class="meta">${esc(x.vl)}${x.opt?' · '+esc(x.opt):''} · ${Number.isFinite(x.price) ? rub(x.price) : 'Цену уточнить'}</div></div>
       <div class="lp">${Number.isFinite(x.price) ? rub(x.price*x.q) : ''}</div>
       <div class="ctl"><span class="stepper"><button type="button" data-ld="${i}" aria-label="Меньше">−</button><span>${x.q}</span><button type="button" data-li="${i}" aria-label="Больше">+</button></span><button class="rm" type="button" data-lr="${i}">Убрать</button></div></div>`).join('');
