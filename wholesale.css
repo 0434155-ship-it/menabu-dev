@@ -35,7 +35,7 @@ dl{margin-bottom:0}
 dt{font-weight:600;margin-top:.75rem;font-size:.85rem}
 dd{margin:.2rem 0 0}
 .weight-note{color:var(--rust);font-size:.875rem;margin-top:2rem}
-footer{background:#eadecc;padding-block:2rem}
+.wholesale-contact{background:#eadecc;padding-block:2rem}
 @media(max-width:760px){
   .hero{display:flex;flex-direction:column;align-items:stretch;min-height:0}
   .hero .wrap{order:-1;padding-block:2rem 1.5rem}

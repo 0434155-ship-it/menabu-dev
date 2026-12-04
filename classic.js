@@ -428,7 +428,17 @@ if (!cartOnly) {
   addEventListener('resize',onScroll);
 }
 
-document.addEventListener('click',e=>{const a=e.target.closest('[data-policy]');if(!a)return;e.preventDefault();const d=$('#policyDlg');d.showModal?d.showModal():d.setAttribute('open','')});
+function openPolicy() {
+  const dialog = $('#policyDlg');
+  if (dialog.showModal) dialog.showModal();
+  else dialog.setAttribute('open', '');
+}
+document.addEventListener('click',e=>{
+  if (!e.target.closest('[data-policy]')) return;
+  e.preventDefault();
+  openPolicy();
+});
+if (new URLSearchParams(location.search).has('policy')) openPolicy();
 $('#polClose').onclick=()=>$('#policyDlg').close();
 $('#policyDlg').addEventListener('click',e=>{if(e.target.id==='policyDlg')e.target.close()});
 document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('.consent')&&e.target.checked)e.target.closest('.consent').classList.remove('bad')});
