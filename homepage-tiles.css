@@ -44,6 +44,10 @@
   background: #3a2f26;
 }
 
+.homepage-tiles-link .homepage-tiles-portrait {
+  object-position: 30% center;
+}
+
 .homepage-tiles-text {
   display: grid;
   gap: 4px;

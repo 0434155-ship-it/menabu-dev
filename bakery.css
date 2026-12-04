@@ -141,7 +141,8 @@ header .mobile-list { top: 100%; }
 .photo-controls .motion-toggle:hover, .journal .motion-toggle:hover { background: #ffffff18; border-color: #f7e9d8; }
 .craft { background: var(--cream); border-block: 1px solid #d9d0c3; padding-block: clamp(38px,4.8vw,72px) clamp(12px,1.2vw,20px); }
 #catalog, .editorial, .contacts { background: var(--milk); }
-.craft > .shell > h2 {
+.craft > .shell > h2,
+#wholesale .trade-content .craft > .shell > h2 {
   margin: 0 0 clamp(24px,3vw,39px); color: #302820;
   font: 400 clamp(32px,3.25vw,54px)/1.15 var(--story-type); letter-spacing: -.036em; text-wrap: balance;
 }
@@ -154,7 +155,8 @@ header .mobile-list { top: 100%; }
 .craft-piece:last-child { padding-inline-end: 0; }
 .craft-piece:nth-child(2) { --d: .08s; }
 .craft-piece:nth-child(3) { --d: .16s; }
-.craft .craft-piece h3 {
+.craft .craft-piece h3,
+#wholesale .trade-content .craft-piece h3 {
   margin: 0; color: #32291f; font: 500 clamp(1.25rem,1.72vw,1.8125rem)/1.15 var(--serif);
   letter-spacing: -.032em; text-transform: none;
 }
@@ -357,7 +359,8 @@ html.catalog-viewing { overflow: hidden; }
 .contact-art img { width: 100%; filter: drop-shadow(0 0 .4px #39332b); }
 .contact-name { width: clamp(138px,12vw,208px); }
 footer { background: #191815; padding-block: 10px; }
-footer .endrow { display: flex; justify-content: space-between; gap: 5px 20px; align-items: baseline; font: 400 .8125rem/1.5 var(--sans); }
+footer .endrow { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px 20px; align-items: baseline; font: 400 .8125rem/1.5 var(--sans); }
+footer .endrow-links { display: flex; flex-wrap: wrap; gap: 5px 18px; }
 footer .endrow a { color: inherit; text-underline-offset: .18em; }
 .founder { padding: 0; background: #e6dfd4; }
 .founder-layout { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0; align-items: stretch; max-width: 1800px; margin: 0 auto; }
@@ -550,20 +553,3 @@ footer .endrow a { color: inherit; text-underline-offset: .18em; }
 .season .sugar-stage h2{font:400 clamp(48px,7vw,96px)/1.02 var(--serif);margin:8px 0 0;letter-spacing:-.04em;}
 .season .sugar-intro{max-width:55ch;margin:0 0 26px;line-height:1.6;}
 @media(max-width:600px){.season .sugar-stage{min-height:clamp(300px,90vw,435px);padding:22px 17px;}.sugar-stage canvas,.sugar-stage::before{width:100%;mask-image:none;}.sugar-stage::after{background:linear-gradient(0deg,#260d16e8,transparent 56%);}.season .sugar-stage h2{font-size:clamp(42px,10vw,58px);}}
-
-body[data-page="about"] #history-story {
-  position: relative;
-  isolation: isolate;
-}
-
-body[data-page="about"] #history-story::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset-block-start: clamp(24px, 5vw, 78px);
-  inset-inline: 0;
-  aspect-ratio: 248 / 121;
-  background: url("muka/history-grandmothers.svg") center bottom / 100% auto no-repeat;
-  opacity: .16;
-  pointer-events: none;
-}

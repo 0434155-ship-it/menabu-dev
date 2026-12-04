@@ -111,9 +111,23 @@
   background: var(--milk);
   border-bottom: 1px solid var(--line);
 }
+.history-story-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 80px);
+  margin-bottom: clamp(35px, 5vw, 74px);
+}
+.history-story-art {
+  width: min(100%, 420px);
+  height: clamp(240px, 32vw, 430px);
+  justify-self: center;
+  background: url("muka/history-grandmothers.svg") center / contain no-repeat;
+}
 .history-story-copy {
-  max-width: 680px;
-  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+  gap: clamp(26px, 6vw, 96px);
   color: var(--ink);
   font: 400 clamp(16px, 1.4vw, 18px)/1.7 var(--sans);
 }
@@ -126,12 +140,10 @@
   text-wrap: balance;
 }
 .history-story h1 > span { display: block; }
-.history-story h2 {
-  margin-top: clamp(36px, 6vw, 68px);
-  font-size: clamp(26px, 3.2vw, 43px);
-}
+.history-story h2 { font-size: clamp(26px, 3.2vw, 43px); }
 .history-story p { margin: 0 0 1em; }
-.history-story-copy > h1 + p {
+.history-story-intro > p {
+  max-width: 32ch;
   font: 400 clamp(20px, 2vw, 28px)/1.45 var(--story-type);
 }
 .history-story blockquote {
@@ -143,4 +155,14 @@
 }
 .history-story blockquote p { margin-bottom: .35em; }
 .history-story blockquote p:last-child,
-.history-story-copy > p:last-child { margin-bottom: 0; }
+.history-story-intro > p:last-child,
+.history-story-chapter > p:last-child { margin-bottom: 0; }
+.history-story .story-fact dd { color: var(--wine); }
+@media (max-width: 760px) {
+  .history-story-header,
+  .history-story-copy { grid-template-columns: minmax(0, 1fr); }
+  .history-story-art { height: clamp(180px, 57vw, 310px); }
+}
+
+#wholesale .trade-content > .craft { background: transparent; padding: 0; border: 0; }
+#wholesale .trade-content > .craft > .shell { width: auto; padding-inline: 0; }
