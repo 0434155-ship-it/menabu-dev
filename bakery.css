@@ -550,3 +550,20 @@ footer .endrow a { color: inherit; text-underline-offset: .18em; }
 .season .sugar-stage h2{font:400 clamp(48px,7vw,96px)/1.02 var(--serif);margin:8px 0 0;letter-spacing:-.04em;}
 .season .sugar-intro{max-width:55ch;margin:0 0 26px;line-height:1.6;}
 @media(max-width:600px){.season .sugar-stage{min-height:clamp(300px,90vw,435px);padding:22px 17px;}.sugar-stage canvas,.sugar-stage::before{width:100%;mask-image:none;}.sugar-stage::after{background:linear-gradient(0deg,#260d16e8,transparent 56%);}.season .sugar-stage h2{font-size:clamp(42px,10vw,58px);}}
+
+body[data-page="about"] #history-story {
+  position: relative;
+  isolation: isolate;
+}
+
+body[data-page="about"] #history-story::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block-start: clamp(24px, 5vw, 78px);
+  inset-inline: 0;
+  aspect-ratio: 248 / 121;
+  background: url("muka/history-grandmothers.svg") center bottom / 100% auto no-repeat;
+  opacity: .16;
+  pointer-events: none;
+}
