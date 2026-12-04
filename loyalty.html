@@ -8,7 +8,7 @@
 #catalog #grid [data-card="set-basket"] .ph.catalog-photo img { --photo-fit:cover; --photo-focus:center; }
 </style><link rel="stylesheet" href="specialty.css?v=copy-flow-7">
 <script src="specialty.js?v=dev-finish-layout-2" defer></script>
-<link rel="stylesheet" href="storefront.css?v=story-and-partners-1"></head><body data-page="loyalty" data-section="loyalty"><svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<link rel="stylesheet" href="storefront.css?v=story-loyalty-reviews-1"></head><body data-page="loyalty" data-section="loyalty"><svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <filter id="greek-salad-light" color-interpolation-filters="sRGB">
       <feComponentTransfer>
@@ -136,7 +136,10 @@
       <dl class="story-figures" aria-label="Пекарня в цифрах">
         <div class="story-fact rv"><dt>год открытия первой пекарни</dt><dd>2020</dd></div>
         <div class="story-fact rv"><dt>штолленов на новогодних столах за сезон</dt><dd><span aria-hidden="true" data-count="700" data-suffix="+">700+</span><span class="visually-hidden">Более 700</span></dd></div>
-        <div class="story-fact rv"><dt>отзывов на Яндекс Картах</dt><dd><span aria-hidden="true" data-count="1315">1 315</span><span class="visually-hidden">1 315</span></dd></div>
+        <div class="story-fact story-reviews rv">
+          <dt><a href="https://yandex.ru/maps/org/242275659136/reviews/" target="_blank" rel="noopener">Отзывы на Яндекс Картах</a> · Сукромка, 5</dt>
+          <dd><iframe src="https://yandex.ru/maps-reviews-widget/242275659136?comments" title="Отзывы о пекарне на Сукромке, 5" loading="lazy" width="360" height="126"></iframe></dd>
+        </div>
       </dl>
       <dl id="awards" class="story-awards" aria-label="Награда и номинация пекарни">
         <div><dt>Яндекс Карты</dt><dd>Награда «Особенно хорошее место»</dd></div>
@@ -170,7 +173,7 @@
 </div></section><section class="food" id="food" data-area="food" aria-labelledby="foodHeading" hidden><div class="shell">
 <div class="section-label"><i></i> Кухня пекарни</div><div class="catalog-heading"><h2 id="foodHeading">Еда</h2><p>Завтраки, горячее и два вида пиццы из печи.<br>
 <strong>В зале — только в пекарне на <a href="index.html#contacts">Сукромке, 5</a>.</strong><br>
-<a class="textlink" href="https://eda.yandex.ru/restaurant/mezhdu_nami_bulochkami" target="_blank" rel="noopener">Заказать доставку в Яндекс Еде <span aria-hidden="true">↗</span></a></p></div>
+Если хочется поесть дома, наши блюда можно <a class="textlink" href="https://eda.yandex.ru/restaurant/mezhdu_nami_bulochkami" target="_blank" rel="noopener">заказать в Яндекс Еде <span aria-hidden="true">↗</span></a>.</p></div>
 <div class="dish-tabs" id="foodCats" role="group" aria-label="Разделы меню"></div><div class="pizza-kinds" id="pizzaKinds" role="group" aria-label="Вид пиццы" hidden></div><div class="food-section-head"><div><span class="section-label subdued" id="foodSeq">01 / 07</span><h3 id="foodTitle">Завтраки</h3></div></div>
 <div class="food-layout"><div class="food-text"><p class="dish-hint">Выберите блюдо, чтобы посмотреть фото и состав.</p><div class="list-head" aria-hidden="true"><span>Блюдо</span><span>Вес</span><span>Цена</span></div><div id="dishList" role="list" aria-labelledby="foodTitle"></div>
 <p class="menu-footnote">Если у вас есть аллергия, уточните состав блюда при заказе.</p></div>
@@ -342,11 +345,14 @@
   </section>
 
 <section class="catalogue loyalty-page" id="loyalty" data-area="loyalty" aria-labelledby="loyalty-title">
-  <div class="shell">
+  <div class="shell loyalty-layout">
     <div class="catalog-heading">
       <div><div class="section-label"><i></i> Программа лояльности</div><h1 id="loyalty-title">Для своих</h1></div>
       <p>Копите бонусы за покупки в «Между нами булочками» с картой SWiP.</p>
     </div>
+    <figure class="loyalty-bakery-photo">
+      <img src="muka/loyalty-bakery.webp" width="1024" height="1536" loading="lazy" alt="Столик у окна в пекарне на Сукромке">
+    </figure>
     <div class="loyalty-columns">
       <div>
         <h2>Как вступить</h2>
@@ -355,7 +361,7 @@
           <li>Найдите «Между нами булочками» в приложении.</li>
           <li>Выпустите карту пекарни. На кассе скажите, что пользуетесь SWiP, и отсканируйте QR-код в приложении.</li>
         </ol>
-        <a class="textlink" href="https://swip.one/customers/swip/">Скачать SWiP →</a>
+        <a class="textlink loyalty-join" href="https://swip.one/customers/swip/">Скачать SWiP →</a>
       </div>
       <div>
         <h2>Что даёт карта</h2>
