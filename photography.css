@@ -567,7 +567,6 @@
 #wholesale .trade-oven-photo img {
   object-fit: cover;
   object-position: center 21%;
-  filter: saturate(1.09) contrast(1.03);
 }
 #wholesale .trade-scene img {
   width: 100%;

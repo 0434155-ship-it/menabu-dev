@@ -367,20 +367,6 @@ html.catalog-viewing { overflow: hidden; }
   border: 1px solid var(--line);
   background: var(--tile);
 }
-.contact-brand {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: minmax(0, .39fr) minmax(0, .61fr);
-  width: min(100%, clamp(270px, 37vw, 482px));
-  justify-self: center;
-  align-items: center;
-  gap: clamp(10px, 1.65vw, 24px);
-  line-height: 0;
-}
-.contact-brand img { display: block; height: auto; }
-.contact-art { aspect-ratio: 248 / 285; overflow: hidden; }
-.contact-art img { width: 100%; filter: drop-shadow(0 0 .4px #39332b); }
-.contact-name { width: 100%; }
 .founder { padding: 0; background: #e6dfd4; }
 .founder-layout { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0; align-items: stretch; max-width: 1800px; margin: 0 auto; }
 .founder .founder-portrait { position: relative; width: 100%; min-height: 460px; aspect-ratio: 1100 / 786; overflow: hidden; background: #171716; margin: 0; max-width: none; }
