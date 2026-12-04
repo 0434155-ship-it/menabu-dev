@@ -353,6 +353,14 @@ html.catalog-viewing { overflow: hidden; }
 .contacts { padding-bottom: clamp(20px,2.05vw,34px); }
 .contacts .contact-links { min-height: 0; padding: 16px 0 0; margin-top: clamp(18px,2vw,28px); }
 .addresses { grid-template-columns: minmax(0,1fr) minmax(0,1.25fr) auto; }
+.contact-map {
+  display: block;
+  width: 100%;
+  height: clamp(226px, 23vw, 305px);
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  background: var(--tile);
+}
 .contact-brand { display: inline-flex; align-self: center; justify-self: end; align-items: center; gap: clamp(8px,1.1vw,18px); line-height: 0; }
 .contact-brand img { display: block; height: auto; }
 .contact-art { display: block; width: clamp(70px,6.5vw,112px); aspect-ratio: 248 / 285; overflow: hidden; flex: none; }
